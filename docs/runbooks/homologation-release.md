@@ -2,7 +2,19 @@
 
 Supabase HML: `zfdipjfgzkaqcbudfzub`. Hosting: Vercel, equipe MEQYRO, projeto `meqyro`. Os domínios `meqyro.com` e `meqyro.com.br` são destinados a Production; não usar credenciais live na homologação.
 
-## Estado confirmado em 20/11/2026
+## Estado confirmado em 08/12/2026
+
+O candidato funcional atual é `5cc5bc9`, no PR draft [#11](https://github.com/jjeanevenx/meqyro/pull/11); o PR #1 já foi integrado à development. O pull confirmou a branch atualizada. A CI [45757698838](https://github.com/jjeanevenx/meqyro/actions/runs/45757698838) passou com **640 testes em 81 arquivos**, banco real obrigatório, migrations/seed, tipos, lint, formatação, build e smoke. Inclui a regressão de consentimento retirado seguido de repetição do resgate CoupleDNA.
+
+O endereço protegido estável aponta para `dpl_3NLDabohqJDCU4y1XiF8twC2rQDN`, derivado `cd5eda973428` do candidato; apenas o cron foi removido para o Preview Hobby. O deployment está READY. Isso não encerra o aceite hospedado: ao retomar CoupleDNA, duas consultas GET `/rest/v1/quiz_sessions` retornaram **HTTP 526**, confirmado nos logs de edge da Supabase. A consulta administrativa confirmou que a sessão de teste continua COMPLETED e possui resultado; o projeto reporta ACTIVE_HEALTHY. A falha de validação SSL da origem precisa ser investigada pelo provedor. Não reduzir validação TLS nem alterar RLS, credenciais ou dados para contornar esse erro.
+
+Em 08/12, após autorização e login do usuário, o painel confirmou o envio do chamado para `meqyro-hml`, categoria APIs/client libraries, JavaScript/Database, prioridade Normal. A opção de acesso adicional ao projeto ficou desativada e não houve anexos. A resposta será enviada a `admin@meqyro.com.br`; o painel não exibiu número do chamado. Comprovante: `supabase-support-sent-2026-12-08.jpg`, fora do repositório.
+
+Uma rechecagem posterior no Chrome abriu a comparação premium e o controle de download da tentativa existente. O banco confirmou o pedido anterior `MQ-BR-20261127-BBD1B4` FULFILLED com tentativa Stripe TEST; nenhuma nova cobrança foi criada. Isso não comprova webhook: há zero eventos de pagamento registrados para esse pedido. A causa do erro SSL não foi confirmada pelo provedor nem se declara estabilidade a partir de uma leitura bem-sucedida.
+
+Continuam pendentes a retirada/reconcessão de autorização em dois navegadores (Edge indisponível para a ferramenta na retomada), webhook TEST assinado/repetição, classificação de spam e os gates operacionais/Production. Nenhum consentimento foi alterado nessa rechecagem. O diagnóstico original e o recibo sanitizado do envio permanecem fora do repositório. Referência do código HTTP: [Cloudflare 526](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/).
+
+## Histórico de 20–21/11/2026
 
 O candidato `5b06652` está no PR [#1](https://github.com/jjeanevenx/meqyro/pull/1), ainda draft, com CI completa aprovada: 611 testes em 78 arquivos, replay de banco vazio, build e smoke. O Preview protegido `https://meqyro-git-development-meqyro.vercel.app` serve o derivado `223bff0e750a`; somente o cron foi retirado do derivado para permitir o build no Hobby. A configuração de cinco minutos permanece no candidato de produção.
 

@@ -180,4 +180,34 @@ Pasta: `C:/Users/ingev/.codex/visualizations/2026/11/18/01a1ec3b-339d-74e1-a256-
 - `production-schema-bootstrap.sql`: estrutura provisionada, sem INSERT/COPY de dados de usuário.
 - `before-corrections/` e `before-corrections.patch`: referência do estado local anterior às correções.
 
+## Revisão e sincronização de 26/11/2026
+
+O pull de `codex/production-recovery` incorporou 21 commits até `daa2c62`; depois, `origin/development` foi incorporada por fast-forward até `f2b5daa0b8b9545c9d6f1c1dbe1333d0840e60d3`, acrescentando dez commits de integridade das respostas, progresso de sessão e proteção dos erros da API. A correção local foi preservada em stash e reaplicada sem conflitos. Os arquivos privados de `vercel-production/` ficaram fora da operação.
+
+A revisão encontrou uma falha adicional no resgate de convites: repetir o resgate podia substituir consentimento retirado por `true`, inclusive do anfitrião. A consulta de comparação por slot também aceitava consentimento ausente e ignorava falhas de leitura. O resgate agora inicializa apenas o consentimento ausente do próprio convidado e preserva registros existentes; a comparação exige consentimentos persistidos de ambos e propaga falhas de consulta. A atualização condicional do resgate confere o participante que venceu a concorrência antes de sincronizar o convite. A sincronização não recria o convite nem renova sua validade.
+
+Foram acrescentadas 12 regressões unitárias para revogação, consentimento ausente, erros de persistência/consulta e resgate concorrente, além de assertions com banco real na matriz existente de múltiplos convites. As regressões de revogação reproduziram a falha antes da correção. No candidato integrado, passaram 545 testes unitários em 64 arquivos; o Docker local estava indisponível, portanto o novo cenário com banco real depende da CI e não é apresentado como aceite remoto.
+
+O runbook de backup foi corrigido: remove a afirmação não comprovada de retenção/PITR, exige ensaio em destino isolado e elimina a restauração destrutiva genérica sobre Production. Isso corrige o procedimento documentado; não comprova contratação de backup ou restauração executada.
+
+O build integrado concluiu com sucesso, gerando 172 páginas estáticas; ESLint integral, formatação dos arquivos alterados e TypeScript executado após o build também passaram.
+
+A leitura atual da Vercel encontrou o Preview protegido `dpl_P9S5bgA9QAAbDM8AB3PDT9oUByeN`, derivado `1916f2f56691af5dacaa92514c3bd603559eea8f` de `f2b5daa`, servindo o endereço estável. Ele ainda não contém a correção de consentimento descrita nesta revisão. As evidências do fluxo MoneyDNA de 21/11 permanecem históricas; não são uma nova execução no candidato de 26/11.
+
+## Retomada em 07/12/2026
+
+O pull confirmou `5cc5bc9` atualizado. A CI [45757698838](https://github.com/jjeanevenx/meqyro/actions/runs/45757698838), job `139700110773`, aprovou **640 testes em 81 arquivos**, incluindo as assertions com banco real de retirada de consentimento/replay, além de migrations/seed, formatação, lint, tipos, build e smoke. O PR [#11](https://github.com/jjeanevenx/meqyro/pull/11) segue aberto como draft. O Preview protegido estável serve `dpl_3NLDabohqJDCU4y1XiF8twC2rQDN`, derivado `cd5eda97342866e03f7b436c7bbbfac042a38eab`, READY; a comparação de árvores confirmou apenas `vercel.json` sem cron em relação ao candidato funcional.
+
+A retomada do resultado CoupleDNA no Chrome falhou. Os logs Vercel registraram erro de leitura; uma consulta administrativa confirmou sessão COMPLETED, versão CoupleDNA v3.0.0 e um resultado persistido. O Supabase HML reporta ACTIVE_HEALTHY e os checks de segurança, performance e saúde concluíram; permanecem os dois avisos preexistentes de EXECUTE na função pública `rls_auto_enable()`. Mesmo assim, os logs de edge comprovaram duas respostas **526** em GET `/rest/v1/quiz_sessions`, usando `service_role`, na janela 08/12 02:45–03:00 UTC (07/12 23:45–08/12 00:00 em São Paulo). Não foram coletadas chaves, cookies ou tokens.
+
+O [526 indica falha de validação do certificado SSL de origem](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/); a causa específica no projeto gerenciado depende de investigação do provedor. O status público geral estava operacional e não foi usado como prova de saúde desta rota. Não foi alterada a validação TLS, DNS, RLS, credenciais ou dados. O rascunho sanitizado para suporte e `validation-resume-2026-12-07.json` foram salvos fora do repositório; nenhum chamado foi enviado. O aceite hospedado CoupleDNA permanece pendente, assim como webhook TEST, spam e gates operacionais/Production.
+
+### Chamado e rechecagem de 08/12/2026
+
+O usuário autorizou o contato e concluiu o login Supabase. O painel confirmou **Support request sent**, com ticket registrado para `meqyro-hml` e resposta prevista em `admin@meqyro.com.br`. Categoria APIs and client libraries, SDK JavaScript, serviço Database, severidade Normal. A opção de acesso adicional de suporte/IA ao projeto permaneceu desativada no envio; nenhum anexo ou credencial foi enviado. Não foi exibido identificador do chamado. O recibo e a captura de confirmação foram salvos fora do repositório.
+
+Ao recarregar a mesma tentativa no Chrome, a comparação CoupleDNA premium e o controle de download voltaram a abrir. A consulta administrativa confirmou o pedido preexistente `MQ-BR-20261127-BBD1B4` FULFILLED, produto COUPLEDNA_INVITE, tentativa Stripe TEST e zero eventos em `payment_events`. Não houve criação de pedido ou nova cobrança nessa rechecagem. A leitura bem-sucedida não identifica a causa do 526 nem comprova webhook ou estabilidade do serviço.
+
+A ferramenta perdeu a conexão com o Edge ao tentar abrir o segundo participante; na retomada, os navegadores externos não estavam disponíveis. Portanto, retirada/reconcessão de consentimento em dois navegadores continua sem aceite hospedado nesta execução. Nenhum consentimento foi alterado. Capturas `supabase-support-sent-2026-12-08.jpg` e `coupledna-host-restored-2026-12-08.jpg`; recibo `supabase-support-receipt-2026-12-08.json`, todos fora do repositório.
+
 Fontes: [limites de cron da Vercel](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing), [configuração de schemas do PostgREST](https://supabase.com/kb/troubleshooting/pgrst106-the-schema-must-be-one-of-the-following-error-when-querying-an-exposed-schema), [tabela Windows-1252](https://encoding.spec.whatwg.org/index-windows-1252.txt). Testes locais e metadados ACTIVE/READY não substituem aceite externo de vendas.

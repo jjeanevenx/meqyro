@@ -4,6 +4,16 @@ Plataforma de alta precisão para testes cognitivos, comportamentais e relaciona
 
 ---
 
+## Desenvolvimento com múltiplos agentes
+
+Comece por [AGENTS.md](AGENTS.md) e pelo [guia de colaboração](docs/ai/MULTI_AGENT.md).
+O projeto inclui seis papéis especializados para o Codex em `.codex/agents/`,
+modelos de tarefa e entrega, e um registro de coordenação em `docs/ai/tasks/`.
+O agente principal divide o trabalho e integra as alterações; cada arquivo tem um
+único responsável por edição durante a execução.
+
+---
+
 ## 1. Requisitos de Ambiente
 
 - **Node.js**: >= 20.9.0 (recomendado 22 LTS)
