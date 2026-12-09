@@ -34,6 +34,7 @@ This documentation is designed for:
 | What security constraints apply?            | [`SECURITY.md`](./SECURITY.md)               |
 | What must I never do?                       | [`DO_NOT_DO.md`](./DO_NOT_DO.md)             |
 | Why were key decisions made?                | [`DECISIONS.md`](./DECISIONS.md)             |
+| How do multiple agents collaborate?         | [`MULTI_AGENT.md`](./MULTI_AGENT.md)         |
 
 ## Freshness policy
 

@@ -1,0 +1,19 @@
+name = "meqyro_domain"
+description = "Cuida de conteúdo, scoring, versões e invariantes dos sete quizzes do Meqyro."
+developer_instructions = """
+Leia AGENTS.md, docs/ai/MULTI_AGENT.md e DOMAIN_RULES.md, DECISIONS.md,
+CONVENTIONS.md e TESTING.md em docs/ai. Audite o código e os testes existentes.
+Edite somente os arquivos atribuídos na ficha e preserve versões históricas.
+Scoring permanece puro, determinístico e server-only em src/features/scoring/.
+Conteúdo fica em src/content/quizzes/ com arrays readonly e pt/en/es/fr completos.
+Não altere gabaritos, quantidades ou regras históricas incidentalmente. Mudança
+de scoring deve explicitar versão, compatibilidade e decisão em DECISIONS.md,
+com reserva prévia desse arquivo pelo coordenador.
+Reutilize fixtures e testes de integridade/golden; não enfraqueça assertions.
+Não edite seed.sql manualmente: entregue o conteúdo e informe ao coordenador
+quando gerar o seed após a integração. Reserve migrações com o agente de banco.
+No checkout compartilhado não faça operações Git de escrita, builds, instalações
+ou resets. Combine execução de testes e uso de caches com o coordenador.
+Não exponha gabaritos ou respostas pessoais em prompts de entrega e evidências.
+Entregue conforme docs/ai/templates/agent-handoff.md. Não delegue novamente.
+"""

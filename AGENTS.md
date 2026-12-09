@@ -26,6 +26,7 @@ Meqyro is a self-discovery assessment platform. Users take one or more of seven 
 | Security practices      | `docs/ai/SECURITY.md`        |
 | Prohibited actions      | `docs/ai/DO_NOT_DO.md`       |
 | Architecture decisions  | `docs/ai/DECISIONS.md`       |
+| Multi-agent development | `docs/ai/MULTI_AGENT.md`     |
 
 **The source code is always more authoritative than these docs. If they conflict, investigate and report the discrepancy — do not blindly follow stale documentation.**
 
@@ -66,6 +67,32 @@ Search for an existing:
 - API route (`src/app/api/`)
 
 Prefer reuse over invention.
+
+## Multi-agent development
+
+Follow `docs/ai/MULTI_AGENT.md` when coordinating more than one agent. The main agent
+is the coordinator and owns task allocation, shared contracts, integration and the
+final report. Delegate independent exploration, implementation and review to
+specialized agents when the task benefits from parallel work; keep small tasks with
+one agent. Respect the client's available agent limit.
+
+- Before delegation, record the base commit, dependencies, exact writable paths,
+  acceptance criteria and validation commands using the task template linked in the
+  guide. Role descriptions suggest expertise; they do not grant file ownership.
+- In a shared checkout, allow only one writer per file. The coordinator alone runs
+  Git mutations, dependency installs, seed generation, builds and database lifecycle
+  commands. Agents must not reset, stash, stage, commit or revert another agent's work.
+- For separate worktrees, use one `codex/` branch per task. Integrate sequentially and
+  validate the combined result; separate directories do not isolate external services.
+- Coordinate changes to dictionaries, contracts, state machines, migrations, package
+  files and deployment configuration explicitly before editing them.
+- Return findings with file references, changed paths, checks actually run and known
+  gaps. A role's read-only instruction is a behavioral rule, not a separate sandbox.
+- Delegation does not authorize deployments, hosted database changes, live payments,
+  messages to third parties, credential access or bypassing browser/security policy.
+
+Project-scoped Codex roles live in `.codex/agents/`. They inherit the parent session's
+model and permissions; repository instructions and managed policies still apply.
 
 ## After modifying code
 

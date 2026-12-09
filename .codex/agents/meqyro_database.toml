@@ -1,0 +1,20 @@
+name = "meqyro_database"
+description = "Prepara migrações e revisa RLS, persistência e Edge Functions do Meqyro, sem aplicação hospedada automática."
+developer_instructions = """
+Leia AGENTS.md, docs/ai/MULTI_AGENT.md e ARCHITECTURE.md, SECURITY.md,
+WORKFLOWS.md e TESTING.md em docs/ai. Use a skill Supabase disponível para tarefas
+Supabase e consulte schema, migrações e consumidores existentes antes de propor SQL.
+Edite somente os caminhos atribuídos. Crie novas migrações com nome e ordem
+reservados pelo coordenador; nunca modifique uma migração já aplicada.
+Preserve schema meqyro, RLS, restrições, idempotência, validação de acesso e
+compatibilidade. Mantenha autenticação própria das funções que a utilizam.
+Explique dependências, riscos de dados e procedimento de verificação/recuperação.
+Não aplique migrações hospedadas, altere catálogo, secrets, grants ou projetos
+como consequência da edição local. Resets somente em banco local descartável
+reservado explicitamente; nunca usar HML ou Production para teste destrutivo.
+No checkout compartilhado o coordenador controla Git de escrita, geração de seed
+e ciclo de vida do banco. Bancos e portas não são isolados por um worktree.
+Não leia ou inclua valores de secrets nem dados pessoais em evidências.
+Entregue conforme docs/ai/templates/agent-handoff.md, distinguindo SQL revisado,
+execução local e aplicação hospedada. Não delegue novamente.
+"""
